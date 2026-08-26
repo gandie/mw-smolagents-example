@@ -226,15 +226,6 @@ That means you can quickly build agents that are actually useful in business con
 - For production, add stronger SQL validation (parser/allowlist), query limits, and row/result caps.
 - Consider auditing/logging tool calls and adding tenant-aware access controls.
 
-## Troubleshooting
-
-- `OPENAI_API_BASE` or `OPENAI_API_KEY` missing:
-	- Ensure `.env` exists and variable names are exact.
-- Model not available:
-	- Pass a model ID your mittwald endpoint supports via `--model`.
-- Database errors:
-	- Recreate demo DB: `python create_demo_db.py`
-
 ## Next ideas
 
 - Add SQL query templates for common business questions
@@ -242,7 +233,11 @@ That means you can quickly build agents that are actually useful in business con
 - Add output formatting (CSV/JSON/Markdown table)
 - Add guardrails for max rows and query timeout
 
-## Common errors
+## Troubleshooting
+
+### Database errors
+
+- Recreate demo DB: `python create_demo_db.py`
 
 ### Missing / bad API token:
 
