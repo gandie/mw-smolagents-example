@@ -1,0 +1,3 @@
+smolagents[toolkit]
+smolagents[openai]
+dotenv
