@@ -21,9 +21,7 @@ In short: **natural language in, SQL insights out**.
 	- Creates a `smolagents.CodeAgent`
 	- Connects to an OpenAI-compatible API using environment variables
 	- Registers tools:
-		- `SQLiteDBTool` (custom tool in this repo)
-		- `DuckDuckGoSearchTool`
-		- `VisitWebpageTool`
+        - `SQLiteDBTool` (custom tool in this repo)
 - `create_demo_db.py`
 	- Generates a realistic SQLite demo database (`customers` + `bills`)
 	- Seeds example data for unpaid/overdue billing scenarios
@@ -92,13 +90,13 @@ This writes `demo_billing.sqlite` with sample customers and bills.
 python main.py "Find the customer with the highest unpaid total and explain why"
 ```
 
-Optional: pick another model ID (default is `Qwen3.8-27B-NVFP4`):
+Optional: pick another model ID (default: `Qwen3.8-27B-NVFP4`):
 
 ```bash
 python main.py --model <your-model-id> "Summarize overdue invoices by customer"
 ```
 
-Find available models [here](https://developer.mittwald.de/docs/v2/platform/aihosting/models/)
+Find available models here: [mittwald AI Hosting models](https://developer.mittwald.de/docs/v2/platform/aihosting/models/)
 
 ## Example prompts to try
 
@@ -107,7 +105,7 @@ Find available models [here](https://developer.mittwald.de/docs/v2/platform/aiho
 - `python main.py "List customers created in the last 90 days that already have overdue bills."`
 - `python main.py "Explain the billing risk profile based on unpaid vs paid invoices."`
 
-**Note:** Works in german language as well!
+**Note:** This also works with German prompts.
 
 ### Happy path example
 
@@ -196,7 +194,7 @@ Final answer: Jordan Davis: 645557 cents ($6,455.57)
 [Step 3: Duration 10.14 seconds| Input tokens: 8,198 | Output tokens: 1,347]
 ```
 
-Agent understands task, explores database and fires queries needed to get the answer. Lovely!
+The agent understands the task, explores the database, and executes the required queries to produce the answer.
 
 ## How the custom tool works
 
@@ -239,13 +237,13 @@ That means you can quickly build agents that are actually useful in business con
 
 - Recreate demo DB: `python create_demo_db.py`
 
-### Missing / bad API token:
+### Missing or invalid API token
 
 ```
 Error code: 401 - {'error': {'message': 'Authentication error. Please use the correct token.', 'type': 'auth_error', 'param': 'None', 'code': '401'}}
 ```
 
-Check your `.env` file for proper API token. Check [docs](https://developer.mittwald.de/docs/v2/platform/aihosting/access-and-usage/) on how to get API token.
+Check your `.env` file for a valid API token. See the [mittwald access and usage docs](https://developer.mittwald.de/docs/v2/platform/aihosting/access-and-usage/) for token setup.
 
 ### Unknown model
 
@@ -253,7 +251,7 @@ Check your `.env` file for proper API token. Check [docs](https://developer.mitt
 Error code: 404 - {'error': {'message': 'Got unknown model name.', 'type': 'auth_error', 'param': 'None', 'code': '404'}}
 ```
 
-Check `model` argument. Available models are listed [here](https://developer.mittwald.de/docs/v2/platform/aihosting/models/).
+Check the `--model` argument. Available models are listed here: [mittwald AI Hosting models](https://developer.mittwald.de/docs/v2/platform/aihosting/models/).
 
 ---
 
